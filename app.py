@@ -4,13 +4,6 @@ from parser import LearningPath
 from prompt import prompt
 from model import llm
 
-from langchain_core.output_parsers import PydanticOutputParser
-
-# OUTPUT PARSER
-parser = PydanticOutputParser(
-    pydantic_object=LearningPath
-)
-
 # CREATE CHAIN
 chain = prompt | llm | parser
 
