@@ -1,7 +1,8 @@
-streamlit
 langchain
-langchain-google-genai
-python-dotenv
-pydantic
-langfuse
+langchain-core
 langchain-community
+langchain-groq
+pydantic
+streamlit
+python-dotenv
+langfuse
