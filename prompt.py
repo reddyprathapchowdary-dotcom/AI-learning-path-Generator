@@ -1,25 +1,38 @@
+
 from langchain_core.prompts import PromptTemplate
 
 template = """
-You are an expert AI Learning Roadmap Generator.
+You are an expert AI Learning Path Generator.
 
-Generate a structured learning roadmap for the skill: {skill}
+Generate a detailed roadmap for the skill: {skill}
 
-Rules:
-1. Create logical learning stages
-2. Mention important topics
-3. Each topic should include:
-   - title
-   - description
-4. Keep roadmap realistic and structured
-5. Return ONLY valid JSON
-6. No markdown
-7. No extra explanation
+Return ONLY valid JSON.
 
-{format_instructions}
+Expected JSON format:
+
+{{
+  "learning_stages": [
+    "Foundational Knowledge",
+    "Core Concepts",
+    "Intermediate Applications",
+    "Advanced Concepts",
+    "Specialization",
+    "Industry-Level Mastery"
+  ],
+
+  "key_topics": [
+    {{
+      "title": "Topic Name",
+      "description": "Short explanation"
+    }}
+  ],
+
+  "learning_goal_summary": "Complete roadmap summary"
+}}
 """
 
 prompt = PromptTemplate(
-    input_variables=["skill"],
-    template=template
+    template=template,
+    input_variables=["skill"]
 )
+
