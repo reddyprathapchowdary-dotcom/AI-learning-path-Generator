@@ -1,11 +1,3 @@
-from pydantic import BaseModel
-from typing import List
+from langchain_core.outparsers import JsonOutputParser
 
-class Topic(BaseModel):
-    title: str
-    description: str
-
-class LearningPath(BaseModel):
-    learning_stages: List[str]
-    key_topics: List[Topic]
-    learning_goal_summary: str
+parser=JsonOutputParser()
